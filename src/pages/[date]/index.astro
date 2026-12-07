@@ -1,0 +1,121 @@
+---
+import Base from '../../layouts/Base.astro';
+import { lireEpisodes, nomsFichiers, dateLongue, HOTE, URL_RUBRIQUE, CONFIANCE, TYPES } from '../../lib/veille';
+import type { Episode } from '../../lib/veille';
+
+export function getStaticPaths() {
+  return lireEpisodes().map((ep) => ({ params: { date: ep.date }, props: { ep } }));
+}
+const { ep } = Astro.props as { ep: Episode };
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const noms = nomsFichiers(ep);
+const url = `${URL_RUBRIQUE}${ep.date}/`;
+const nbItems = ep.themes.reduce((n, t) => n + t.items.length, 0);
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'PodcastEpisode',
+  name: ep.titre,
+  description: ep.resume,
+  datePublished: ep.date,
+  episodeNumber: ep.numero,
+  inLanguage: 'fr',
+  url,
+  image: url + noms.cover,
+  partOfSeries: { '@type': 'PodcastSeries', name: 'Veille IA', url: URL_RUBRIQUE },
+  actor: [{ '@type': 'Person', name: HOTE }],
+  ...(noms.audio && { associatedMedia: { '@type': 'MediaObject', contentUrl: url + noms.audio } }),
+};
+---
+<Base
+  titre={`Veille IA n° ${ep.numero} — ${ep.titre} | phracktale.com`}
+  description={ep.resume}
+  canonique={url}
+  image={url + noms.cover}
+  jsonld={jsonld}
+>
+  <article class="container episode">
+    <nav aria-label="Fil d'Ariane" class="crumbs"><a href={base}>Veille IA</a> › Épisode {ep.numero}</nav>
+    <header class="ep-head">
+      <img class="cover" src={noms.cover} width="1200" height="630" alt={`Illustration de l'épisode : ondes sonores sur fond sombre, « Veille IA n° ${ep.numero} », ${dateLongue(ep.date)}`} />
+      <p class="eyebrow">Épisode {ep.numero} · <time datetime={ep.date}>{dateLongue(ep.date)}</time> · {nbItems} infos, {ep.themes.length} thèmes</p>
+      <h1>{ep.titre}</h1>
+      <p class="lead">{ep.resume}</p>
+    </header>
+
+    <section class="plateau" aria-labelledby="h-plateau">
+      <h2 id="h-plateau"><span class="tag">~/podcast</span> Au micro</h2>
+      <ul class="invites">
+        <li>
+          <img src={noms.host} width="120" height="120" alt={`Portrait de ${HOTE}`} />
+          <div><strong>{HOTE}</strong><br /><span class="muted">Host</span></div>
+        </li>
+        <li>
+          <img src={noms.guest} width="120" height="120" alt={`Portrait illustré de ${ep.invite}`} />
+          <div>
+            <strong>{ep.invite}</strong><br />
+            <span class="muted">Invité · {ep.invite_type}</span><br />
+            <span class="muted small">{ep.invite_detail}</span>
+          </div>
+        </li>
+      </ul>
+      {noms.audio
+        ? <audio controls preload="none" src={noms.audio}>Votre navigateur ne lit pas l'audio. <a href={noms.audio}>Télécharger l'épisode</a>.</audio>
+        : <p class="muted">L'enregistrement audio n'est pas encore publié. En attendant, la transcription peut être lue à voix haute par votre navigateur.</p>}
+      <div class="lecteur" data-lecteur hidden>
+        <p class="muted small">Lecture synthétique par votre navigateur (voix de synthèse, deux voix distinctes si disponibles).</p>
+        <div class="boutons">
+          <button type="button" data-action="lire" aria-pressed="false">▶ Lire la conversation</button>
+          <button type="button" data-action="stop">■ Arrêter</button>
+        </div>
+        <p class="muted small" role="status" aria-live="polite" data-statut></p>
+      </div>
+    </section>
+
+    <nav class="sommaire" aria-labelledby="h-sommaire">
+      <h2 id="h-sommaire">Sommaire</h2>
+      <ol>
+        {ep.themes.map((t) => <li><a href={`#${t.slug}`}>{t.titre}</a></li>)}
+        <li><a href="#transcription">Transcription</a></li>
+      </ol>
+    </nav>
+
+    {ep.themes.map((theme, i) => (
+      <section class="theme" id={theme.slug} aria-labelledby={`h-${theme.slug}`}>
+        <h3 id={`h-${theme.slug}`}><span class="tag">~/{String(i + 1).padStart(2, '0')}</span> {theme.titre}</h3>
+        <div class="intro" set:html={theme.intro} />
+        {theme.items.map((item) => {
+          const conf = CONFIANCE[item.confiance] ?? CONFIANCE.secondaire;
+          return (
+            <article class="item">
+              <h4>{item.titre}</h4>
+              <ul class="badges">
+                <li class="badge type">{TYPES[item.type] ?? item.type}</li>
+                <li class={`badge ${conf.classe}`}>{conf.libelle}</li>
+              </ul>
+              <Fragment set:html={item.resume} />
+              <p class="src-titre">{item.sources.length > 1 ? 'Sources' : 'Source'} :</p>
+              <ul class="sources">
+                {item.sources.map((s) => (
+                  <li><a href={s.url} rel="noopener noreferrer" target="_blank">{s.nom}<span class="sr-only"> (nouvelle fenêtre)</span></a></li>
+                ))}
+              </ul>
+            </article>
+          );
+        })}
+      </section>
+    ))}
+
+    <section class="theme" id="transcription" aria-labelledby="h-transcription">
+      <h3 id="h-transcription"><span class="tag">~/script</span> Transcription</h3>
+      <p class="muted small">Dialogue écrit à partir de la veille ci-dessus. Les répliques de l'invité sont fictives.</p>
+      <div class="script">
+        {ep.script.map((r) =>
+          r.genre === 'note'
+            ? <p class="note">[{r.texte}]</p>
+            : <p class={`line ${r.genre}`} data-speaker={r.genre}><span class="who">{r.genre === 'host' ? HOTE.split(' ')[0] : ep.invite}</span>{' '}<span class="say">{r.texte}</span></p>
+        )}
+      </div>
+    </section>
+  </article>
+</Base>

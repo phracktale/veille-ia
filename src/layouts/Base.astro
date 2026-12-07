@@ -1,0 +1,59 @@
+---
+import '../styles/veille.css';
+interface Props {
+  titre: string;
+  description: string;
+  canonique: string;
+  image?: string;
+  jsonld?: object;
+  courant?: boolean;
+}
+const { titre, description, canonique, image, jsonld } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{titre}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonique} />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:title" content={titre} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonique} />
+  {image && <meta property="og:image" content={image} />}
+  <link rel="alternate" type="application/rss+xml" title="Veille IA — phracktale.com" href={`${base}feed.xml`} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="container bar">
+      <a class="brand" href="/"><span aria-hidden="true">$</span> phracktale.com</a>
+      <nav aria-label="Navigation principale">
+        <a href="/">Accueil</a>
+        <a href={base} aria-current="page">Veille IA</a>
+        <a href="/wiki/">Wiki</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenu">
+    <slot />
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>Veille hebdomadaire réalisée avec l'aide d'une IA, relue et publiée chaque lundi. Les niveaux de confiance indiquent la qualité de la source, pas la véracité de l'information. Les invités IA sont des personnages : leurs répliques sont fictives et les voix de synthèse.</p>
+      <p><a href={`${base}feed.xml`}>Flux RSS</a> · <a href="/">phracktale.com</a></p>
+    </div>
+  </footer>
+  <script>
+    import '../scripts/lecteur.js';
+  </script>
+</body>
+</html>

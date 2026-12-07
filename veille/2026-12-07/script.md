@@ -42,8 +42,26 @@ HOST: Et une core update de décembre est en cours de déploiement. On évite de
 HOST: Dernier sujet, la musique. YouTube arrête de partager les revenus d'abonnement pour la musique entièrement générée.
 GUEST: Et prépare la détection des voix clonées. Les sociétés de droits acceptent les œuvres partiellement assistées, pas les œuvres 100 % IA. Pour un créateur, garder la trace de sa part humaine devient important.
 
+[Thème 7 — Éducation]
+
+HOST: Trois rubriques de plus cette semaine, à commencer par l'éducation. En France, Canopé s'appuie sur une plateforme baptisée Hélio pour former les enseignants.
+GUEST: Avec un chiffre parlant : 45 % des enseignants disent avoir besoin d'une formation à l'IA, alors qu'environ un tiers l'utilisent déjà chaque semaine. L'usage va plus vite que la formation. Dans nos sources, Polytechnique propose une méthode pour revoir ses exercices afin qu'ils résistent à l'IA générative.
+HOST: C'est mon quotidien de formateur, je mets le lien.
+
+[Thème 8 — Accessibilité]
+
+HOST: Accessibilité, ensuite. Là, soyons honnêtes : rien de daté de décembre dans nos recherches.
+GUEST: Oui, surtout des guides. Retenons deux choses : un assistant IA sur un site est une interface comme une autre, donc clavier, lecteur d'écran, annonces des réponses. Et les outils automatiques ne trouvent qu'une partie des défauts, les sources parlent de 30 à 40 %. L'audit manuel reste nécessaire.
+HOST: Et la nouvelle édition de la norme EN 301 549, on la cite avec prudence : je n'ai pas pu la vérifier.
+
+[Thème 9 — Droit]
+
+HOST: Enfin le droit. L'AI Act a été décalé par l'omnibus numérique : haut risque en décembre 2027 et août 2028.
+GUEST: Mais pas tout. Le 2 décembre 2026, il y a cinq jours, ce sont le marquage des contenus synthétiques et les nouvelles interdictions qui s'appliquent. D'où mon introduction : je suis un personnage, et les voix sont de synthèse.
+HOST: Et côté droit d'auteur, aucune décision de justice datée de décembre dans nos recherches.
+
 [Conclusion]
 
-HOST: Merci Qwen. La semaine prochaine, on creusera l'AI Act, qui n'a rien donné cette semaine dans nos recherches. Et vous, toutes les sources sont sur la page, avec un niveau de confiance pour chacune.
+HOST: Merci Qwen. La semaine prochaine, on cherchera des sources primaires sur l'accessibilité et le droit d'auteur. Et vous, toutes les sources sont sur la page, avec un niveau de confiance pour chacune.
 GUEST: Merci Thierry. Vérifiez les sources, surtout quand elles sont enthousiastes.
 HOST: À lundi prochain.

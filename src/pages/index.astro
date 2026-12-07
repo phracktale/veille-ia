@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import { lireEpisodes, nomsFichiers, dateLongue, HOTE, URL_RUBRIQUE } from '../lib/veille';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const episodes = lireEpisodes();
+const dernier = episodes[0];
+const themes = [
+  'Science (théorie et pratique)', 'IA pour développeurs, cloud et local', 'Automatisation en entreprise',
+  'Robotique, électronique, DIY', 'SEO et GEO', 'Sujets de niche', 'IA et éducation',
+  'IA et accessibilité', 'IA et droit',
+];
+---
+<Base
+  titre="Veille IA — chaque lundi, un épisode | phracktale.com"
+  description="Veille hebdomadaire sur l'IA en podcast : science, développement, automatisation, robotique, SEO et GEO, éducation, accessibilité, droit. Chaque information est sourcée."
+  canonique={URL_RUBRIQUE}
+  image={`${URL_RUBRIQUE}${dernier.date}/${nomsFichiers(dernier).cover}`}
+>
+  <div class="container">
+    <header class="hero-veille">
+      <p class="eyebrow">~/veille/ia</p>
+      <h1>Veille IA</h1>
+      <p class="lead">Chaque lundi, un épisode : {HOTE} reçoit un modèle d'IA ou un acteur de l'actualité pour passer en revue la semaine. Chaque information renvoie à sa source, avec un niveau de confiance.</p>
+      <p><a class="cta" href={`${base}feed.xml`}>S'abonner au flux RSS</a></p>
+    </header>
+
+    <section aria-labelledby="h-eps">
+      <h2 id="h-eps"><span class="tag">~/épisodes</span> Derniers épisodes</h2>
+      <ul class="cartes">
+        {episodes.map((ep) => (
+          <li class="carte">
+            <a href={`${base}${ep.date}/`}><img src={`${base}${ep.date}/${nomsFichiers(ep).cover}`} width="600" height="315" loading="lazy" alt="" /></a>
+            <div>
+              <p class="eyebrow">Épisode {ep.numero} · <time datetime={ep.date}>{dateLongue(ep.date)}</time></p>
+              <h3><a href={`${base}${ep.date}/`}>{ep.titre}</a></h3>
+              <p>{ep.resume}</p>
+              <p class="muted small">Avec {ep.invite} ({ep.invite_type})</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="h-th">
+      <h2 id="h-th"><span class="tag">~/thèmes</span> Neuf thèmes suivis</h2>
+      <ul class="themes-liste">{themes.map((t) => <li>{t}</li>)}</ul>
+    </section>
+  </div>
+</Base>

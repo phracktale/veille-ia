@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Publie le site généré sur Heimdall. Prérequis : accès SSH à « heimdall ».
+# Construit le site Astro et le publie sur Heimdall. Prérequis : yarn, accès SSH à « heimdall ».
 set -euo pipefail
 cd "$(dirname "$0")/.."
-python3 scripts/build.py
-rsync -av --delete site/veille/ia/ heimdall:/var/www/phracktale/veille/ia/
+yarn install --frozen-lockfile
+yarn build
+rsync -av --delete dist/ heimdall:/var/www/phracktale/veille/ia/
 echo "En ligne : https://phracktale.com/veille/ia/"

@@ -2,7 +2,7 @@
 titre: Sujets de niche — IA et musique
 ---
 
-Thème de la semaine : **les plateformes tracent la ligne entre musique assistée par IA et musique 100 % générée**. Sur l'AI Act européen, la recherche n'a rien remonté de daté cette semaine : sujet à creuser lundi prochain.
+Thème de la semaine : **les plateformes tracent la ligne entre musique assistée par IA et musique 100 % générée**.
 
 ### YouTube coupe le partage des revenus d'abonnement pour la musique entièrement générée par IA
 - **Type** : pratique

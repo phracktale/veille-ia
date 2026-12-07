@@ -1,0 +1,14 @@
+{
+  "name": "veille-ia",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^7.4.14",
+    "marked": "^18.4.0"
+  }
+}
