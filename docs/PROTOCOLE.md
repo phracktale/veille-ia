@@ -1,6 +1,6 @@
 # Protocole de la veille IA hebdomadaire (chaque lundi)
 
-Neuf thèmes, environ 5 items chacun (moins si la semaine est calme : dire alors qu'il n'y a rien de nouveau plutôt que remplir).
+Treize thèmes, environ 5 items chacun (moins si la semaine est calme : dire alors qu'il n'y a rien de nouveau plutôt que remplir).
 
 Objectif : produire un épisode daté dans `veille/AAAA-MM-JJ/`, le construire, le publier sur la branche de travail.
 
@@ -17,6 +17,10 @@ Objectif : produire un épisode daté dans `veille/AAAA-MM-JJ/`, le construire, 
 | `07-education.md` | IA et éducation | école, enseignement supérieur, formation professionnelle, outils et recherches |
 | `08-accessibilite.md` | IA et accessibilité | WCAG, EN 301 549, RGAA, Acte européen sur l'accessibilité, assistants IA accessibles |
 | `09-droit.md` | IA et droit | AI Act et calendrier, droit d'auteur, décisions de justice, RGPD |
+| `10-cybersecurite.md` | IA et cybersécurité | injections de prompt, failles des agents et frameworks, incidents, CVE |
+| `11-jeux.md` | IA, jeux et escape games | PNJ génératifs, jeux conversationnels, outils pour game designers |
+| `12-sante.md` | IA et santé (covid long) | diagnostic, sous-diagnostic, sous-types ; chercher aussi HAS, Santé publique France, Inserm. Jamais d'avis médical |
+| `13-frugale.md` | IA frugale | consommation énergétique, petits modèles, distillation, mesures réelles |
 
 Période : les 7 derniers jours. Repartir de la liste « À creuser » de l'épisode précédent.
 
@@ -52,4 +56,4 @@ yarn install        # une fois
 yarn build          # génère dist/ (Astro)
 ```
 
-Valider : le build doit passer sans erreur et `dist/<date>/index.html` doit exister ; vérifier que chaque item a une source. Puis commiter `veille/<date>/` seulement (`dist/` n'est pas versionné) et pousser sur la branche de travail. La mise en ligne sur Heimdall se fait avec `scripts/publier.sh` (voir README).
+Valider : le build doit passer sans erreur et `dist/<date>/index.html` doit exister ; vérifier que chaque item a une source. Puis commiter `veille/<date>/` seulement (`dist/` n'est pas versionné) et pousser sur la branche de travail. La mise en ligne est décrite dans le README (« Publication »).

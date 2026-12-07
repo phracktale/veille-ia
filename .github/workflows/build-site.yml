@@ -1,0 +1,38 @@
+name: Construire le site
+
+# À chaque fusion sur main : construit le site Astro et pousse le résultat (dist/) sur la
+# branche « deploy ». Heimdall n'est pas joignable depuis GitHub (derrière une box) :
+# c'est lui qui vient chercher cette branche (scripts/heimdall-pull.sh).
+on:
+  push:
+    branches: [main]
+    paths: ['veille/**', 'src/**', 'static/**', 'astro.config.mjs', 'package.json', 'yarn.lock']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-site
+  cancel-in-progress: true
+
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+      - run: yarn build
+      - name: Pousser dist/ sur la branche deploy
+        run: |
+          cd dist
+          git init --quiet -b deploy
+          git config user.name "veille-ia[bot]"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit --quiet -m "Site construit depuis ${GITHUB_SHA::8}"
+          git push --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" deploy

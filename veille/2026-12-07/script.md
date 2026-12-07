@@ -60,8 +60,31 @@ HOST: Enfin le droit. L'AI Act a été décalé par l'omnibus numérique : haut 
 GUEST: Mais pas tout. Le 2 décembre 2026, il y a cinq jours, ce sont le marquage des contenus synthétiques et les nouvelles interdictions qui s'appliquent. D'où mon introduction : je suis un personnage, et les voix sont de synthèse.
 HOST: Et côté droit d'auteur, aucune décision de justice datée de décembre dans nos recherches.
 
+[Thème 10 — Cybersécurité]
+
+HOST: Quatre rubriques de plus. D'abord la cybersécurité, avec un avertissement : pas d'incident daté de cette semaine, plutôt un état des lieux.
+GUEST: Le message tient en une phrase : dès qu'un agent lit un contenu qu'il ne maîtrise pas, ce contenu peut lui donner des ordres. Microsoft a corrigé deux failles dans Semantic Kernel où une injection de prompt menait à l'exécution de code.
+HOST: Et pour nos pipelines, des jetons à droits minimaux, et pas de secrets à portée d'un agent qui lit du contenu externe.
+
+[Thème 11 — Jeux et escape games]
+
+HOST: Côté jeux, c'est mon terrain. Là aussi, rien de daté de décembre.
+GUEST: Mais de bonnes références : Ubisoft expérimente des personnages qui dialoguent librement, et AI2U est un escape game dont l'obstacle est une IA. Les chercheurs de PANGeA rappellent qu'un modèle peut sortir du cadre quand le joueur écrit librement.
+HOST: Donc on cadre le rôle du personnage et on valide ses réponses.
+
+[Thème 12 — Santé et covid long]
+
+HOST: Santé, et un sujet qui me tient à cœur : le covid long. Ceci n'est pas un avis médical.
+GUEST: Une étude américaine sur 460 000 dossiers dans 58 hôpitaux estime que le code officiel ne capte que moins de 7 % des patients atteints. Mais ce sont des données américaines, et nous n'avons trouvé aucune source francophone cette semaine.
+HOST: On ira chercher du côté de la HAS, de Santé publique France et de l'Inserm.
+
+[Thème 13 — IA frugale]
+
+HOST: Dernière rubrique, la frugalité. Les petits modèles consomment-ils vraiment moins ?
+GUEST: Les chiffres de 50 à 90 % d'économie viennent de cas précis, pas de mesures sur des centres de données entiers. Un petit modèle qui tient sur une seule carte graphique, comme celui dont je parlais, évite surtout de l'infrastructure.
+
 [Conclusion]
 
-HOST: Merci Qwen. La semaine prochaine, on cherchera des sources primaires sur l'accessibilité et le droit d'auteur. Et vous, toutes les sources sont sur la page, avec un niveau de confiance pour chacune.
+HOST: Merci Qwen. La semaine prochaine, on cherchera des sources primaires sur l'accessibilité, le droit d'auteur et le covid long en français. Et vous, toutes les sources sont sur la page, avec un niveau de confiance pour chacune.
 GUEST: Merci Thierry. Vérifiez les sources, surtout quand elles sont enthousiastes.
 HOST: À lundi prochain.
