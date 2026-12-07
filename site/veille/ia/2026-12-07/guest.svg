@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="t">
+<title id="t">Portrait illustré de Qwen, modèle d&#x27;IA</title>
+<rect width="240" height="240" rx="24" fill="#0a0e14"/><rect x="6" y="6" width="228" height="228" rx="20" fill="none" stroke="#1e2a3a" stroke-width="2"/>
+<rect x="70" y="60" width="100" height="90" rx="20" fill="#111922" stroke="#b388ff" stroke-width="4"/><circle cx="102" cy="100" r="9" fill="#b388ff"/><circle cx="138" cy="100" r="9" fill="#b388ff"/><path d="M105 128h30" stroke="#b388ff" stroke-width="5" stroke-linecap="round"/><path d="M120 60V40" stroke="#b388ff" stroke-width="4"/><circle cx="120" cy="36" r="6" fill="#b388ff"/>
+<path d="M40 232c0-46 36-64 80-64s80 18 80 64z" fill="#111922" stroke="#b388ff" stroke-width="4"/>
+</svg>
